@@ -158,7 +158,7 @@
         "posts/2026-12-21-recesso/07.jpg"
       ],
       "legenda": "Quem responde o WhatsApp da sua empresa no recesso?\n\nFechar no fim de ano é normal. O problema é o cliente mandar mensagem no dia 26 e só ter notícia em janeiro, quando já fechou com outra empresa.\n\nAntes de fechar:\n1. Defina quem olha as mensagens, e em que horário.\n2. Deixe uma resposta automática com a data da volta.\n3. Na volta, comece pela lista de quem chamou, em ordem.\n\nO Gerentivo lê as conversas do recesso e entrega essa lista no briefing do primeiro dia.\n\nComente RAIO-X ou chame no WhatsApp do link da bio.\n\n#atendimentowhatsapp #vendaspelowhatsapp #gestaocomercial #pequenasempresas #fimdeano",
-      "erro": "POST 17841463857529639/media -> HTTP 400: {\"error\":{\"message\":\"Unsupported post request. Object with ID '17841463857529639' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMethodException\",\"error_subcode\":33,\"fbtrace_id\":\"AMNXtdfAEYe_TA3lxH8Z39s\"}}"
+      "erro": "POST 17841463857529639/media -> HTTP 400: {\"error\":{\"message\":\"Unsupported post request. Object with ID '17841463857529639' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMethodException\",\"error_subcode\":33,\"fbtrace_id\":\"ADw68nnUJS36Q39tcrJmvCw\"}}"
     },
     {
       "id": "2026-12-23-mesmo-whatsapp",
