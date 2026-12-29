@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectar o WhatsApp · Gerentivo</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Conecte o WhatsApp Business da sua empresa ao Gerentivo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1.5' y='1.5' width='27' height='27' rx='8' fill='%231D4ED8'/%3E%3Cpath d='M8 16.5l4 4 10-11' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F7F8FA}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.wrap{max-width:640px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+h1{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em;font-size:36px;line-height:1.1;margin:0 0 12px}
+p,li{font-size:16px;line-height:1.6;color:#334155}
+ol{padding-left:22px;margin:8px 0}
+li{margin:8px 0}
+.box{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:22px 24px;margin:24px 0}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;color:#334155;margin:18px 0}
+.aceite input{margin-top:4px;width:18px;height:18px;flex:none}
+button{font:600 17px Inter,system-ui,sans-serif;background:#1D4ED8;color:#FFFFFF;border:0;border-radius:12px;padding:15px 26px;cursor:pointer;width:100%}
+button:hover{background:#1E3A8A}
+button:disabled{background:#94A3B8;cursor:not-allowed}
+.status{margin-top:16px;font-size:15px;line-height:1.5;border-radius:10px;padding:12px 14px;display:none}
+.status.ok{display:block;background:#F0FDF4;color:#15803D}
+.status.erro{display:block;background:#FEF2F2;color:#B91C1C}
+.status.info{display:block;background:#EFF6FF;color:#1D4ED8}
+.pequeno{font-size:14px;color:#475569}
+@media (max-width:520px){h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header style="background:#FFFFFF;border-bottom:1px solid #E2E8F0">
+<div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px">
+<a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F172A">
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" rx="8" fill="#1D4ED8"/><path d="M8 16.5l4 4 10-11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px">Gerentivo</span>
+</a>
+<a href="/" style="font-size:15px;text-decoration:none;color:#334155">Voltar ao site</a>
+</div>
+</header>
+
+<main class="wrap" style="padding-top:44px;padding-bottom:64px">
+<h1>Conecte o WhatsApp da sua empresa</h1>
+<p>Leva uns 5 minutos. Sua equipe continua usando o WhatsApp Business no celular, do mesmo jeito de sempre. O Gerentivo passa a acompanhar as conversas para marcar os retornos prometidos na agenda.</p>
+
+<div class="box">
+<p style="margin-top:0"><strong style="color:#0F172A">Antes de começar, tenha em mãos:</strong></p>
+<ol>
+<li>O <strong>celular com o WhatsApp Business</strong> da empresa, atualizado.</li>
+<li>Acesso ao <strong>Facebook</strong> de quem administra a empresa.</li>
+</ol>
+<p class="pequeno" style="margin-bottom:0">A janela que vai abrir é da própria Meta (dona do WhatsApp). Lá você escolhe a empresa, confirma o número e lê um QR code com o WhatsApp Business do celular.</p>
+</div>
+
+<label class="aceite"><input type="checkbox" id="aceite"> <span>Li e concordo com a <a href="/privacidade/" target="_blank">política de privacidade</a>. Autorizo o Gerentivo a ler as conversas do WhatsApp da empresa para identificar retornos e pendências.</span></label>
+
+<button id="conectar" disabled>Conectar o WhatsApp</button>
+<div id="status" class="status" role="status"></div>
+
+<p class="pequeno" style="margin-top:28px">Dúvidas? Escreva para <a href="mailto:gerentivo@gmail.com">gerentivo@gmail.com</a>.</p>
+</main>
+
+<footer style="border-top:1px solid #E2E8F0;background:#FFFFFF">
+<div class="wrap pequeno" style="padding-top:20px;padding-bottom:20px">Gerentivo Tecnologia Ltda · CNPJ 70.814.811/0001-01 · gerentivo.com.br</div>
+</footer>
+
+<script>
+// Configuração do Cadastro incorporado (app Gerentivo na Meta)
+var APP_ID = "1523160367546527";
+var CONFIG_ID = "1805702714234367";
+var SERVIDOR = "https://gerentivo-prototipo.gerentivo.workers.dev/conectar";
+var VERSAO = "v23.0";
+
+var botao = document.getElementById("conectar");
+var aceite = document.getElementById("aceite");
+var caixa = document.getElementById("status");
+var sessao = {}; // waba_id e phone_number_id vêm da janela da Meta
+var codigo = null;
+var enviado = false;
+
+function mostrar(tipo, texto) { caixa.className = "status " + tipo; caixa.textContent = texto; }
+
+aceite.addEventListener("change", function () { botao.disabled = !aceite.checked || !window.FB; });
+
+window.fbAsyncInit = function () {
+  FB.init({ appId: APP_ID, autoLogAppEvents: true, xfbml: false, version: VERSAO });
+  botao.disabled = !aceite.checked;
+};
+
+// A janela da Meta avisa por mensagem quando a loja termina (ou desiste)
+window.addEventListener("message", function (ev) {
+  if (!/facebook\.com$/.test(new URL(ev.origin).hostname)) return;
+  var d;
+  try { d = JSON.parse(ev.data); } catch (e) { return; }
+  if (!d || d.type !== "WA_EMBEDDED_SIGNUP") return;
+  if (/^FINISH/.test(d.event || "")) {
+    sessao = { waba_id: d.data && d.data.waba_id, phone_number_id: d.data && d.data.phone_number_id,
+      modo: d.event === "FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING" ? "coexistencia" : "api" };
+    enviar();
+  } else if (d.event === "CANCEL") {
+    mostrar("erro", "A conexão foi interrompida antes do fim. Pode tentar de novo quando quiser.");
+    botao.disabled = !aceite.checked;
+  }
+});
+
+function enviar() {
+  if (enviado || !codigo || !sessao.waba_id || !sessao.phone_number_id) return;
+  enviado = true;
+  mostrar("info", "Quase lá… ligando o Gerentivo ao seu WhatsApp.");
+  fetch(SERVIDOR, { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ code: codigo, waba_id: sessao.waba_id, phone_number_id: sessao.phone_number_id, modo: sessao.modo }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j.ok) {
+        mostrar("ok", "Pronto! O WhatsApp " + (j.numero || "") + (j.nome ? " (" + j.nome + ")" : "") + " está conectado ao Gerentivo. Pode fechar esta página.");
+        botao.style.display = "none";
+      } else {
+        enviado = false;
+        mostrar("erro", "Não deu certo: " + (j.erro || "erro desconhecido") + ". Tente de novo ou fale com a gente.");
+        botao.disabled = !aceite.checked;
+      }
+    })
+    .catch(function () {
+      enviado = false;
+      mostrar("erro", "Sem resposta do servidor do Gerentivo. Tente de novo em alguns minutos.");
+      botao.disabled = !aceite.checked;
+    });
+}
+
+botao.addEventListener("click", function () {
+  if (!aceite.checked || !window.FB) return;
+  botao.disabled = true;
+  codigo = null; enviado = false; sessao = {};
+  mostrar("info", "A janela da Meta foi aberta. Siga os passos por lá.");
+  FB.login(function (resp) {
+    if (resp.authResponse && resp.authResponse.code) {
+      codigo = resp.authResponse.code;
+      enviar();
+    } else if (!enviado) {
+      mostrar("erro", "A conexão não foi concluída. Pode tentar de novo quando quiser.");
+      botao.disabled = !aceite.checked;
+    }
+  }, {
+    config_id: CONFIG_ID,
+    response_type: "code",
+    override_default_response_type: true,
+    extras: { setup: {}, featureType: "whatsapp_business_app_onboarding", sessionInfoVersion: "3" }
+  });
+});
+</script>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/pt_BR/sdk.js"></script>
+</body>
+</html>
