@@ -138,6 +138,13 @@ botao.addEventListener("click", function () {
     if (resp.authResponse && resp.authResponse.code) {
       codigo = resp.authResponse.code;
       enviar();
+      // Se a Meta fechou a janela sem mandar a conta e o número, avisa em vez de ficar parado
+      setTimeout(function () {
+        if (!enviado && !sessao.waba_id) {
+          mostrar("erro", "A janela da Meta fechou antes de pedir o número do WhatsApp. Tente de novo; se continuar, fale com a gente.");
+          botao.disabled = !aceite.checked;
+        }
+      }, 8000);
     } else if (!enviado) {
       mostrar("erro", "A conexão não foi concluída. Pode tentar de novo quando quiser.");
       botao.disabled = !aceite.checked;
