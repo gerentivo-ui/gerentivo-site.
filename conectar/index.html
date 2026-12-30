@@ -71,7 +71,7 @@ button:disabled{background:#94A3B8;cursor:not-allowed}
 var APP_ID = "1523160367546527";
 var CONFIG_ID = "1805702714234367";
 var SERVIDOR = "https://gerentivo-prototipo.gerentivo.workers.dev/conectar";
-var VERSAO = "v23.0";
+var VERSAO = "v25.0";
 
 var botao = document.getElementById("conectar");
 var aceite = document.getElementById("aceite");
@@ -153,7 +153,8 @@ botao.addEventListener("click", function () {
     config_id: CONFIG_ID,
     response_type: "code",
     override_default_response_type: true,
-    extras: { setup: {}, featureType: "whatsapp_business_app_onboarding", sessionInfoVersion: "3" }
+    // Cadastro incorporado v5: a opção de conectar o app WhatsApp Business existente (coexistência) vem ligada
+    extras: { version: "v5", setup: {} }
   });
 });
 </script>
